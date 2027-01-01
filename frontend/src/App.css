@@ -2039,3 +2039,18 @@
     font-size: 10px;
   }
 }
+
+/* ========================================
+   Fixed Header - All Screen Sizes
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  flex-shrink: 0;
+  background: var(--white);
+}
+
+/* Prevent background scrolling while sidebar is open on desktop and tablet */
+

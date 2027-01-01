@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
@@ -22,7 +22,25 @@ function normalizeArabicText(text) {
 function App() {
   const [activePage, setActivePage] = useState("لوحة التحكم");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false  );
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // منع تمرير الصفحة الخلفية عند فتح القائمة على الهواتف
+  useEffect(() => {
+    if (!isSidebarOpen || window.innerWidth > 700) {
+      return;
+    }
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [isSidebarOpen]);
 
   const normalizedQuery = normalizeArabicText(searchQuery);
 
@@ -45,7 +63,10 @@ function App() {
   const handleNavigate = (page) => {
     setActivePage(page);
     setSearchQuery("");
-    setIsSidebarOpen(false);
+
+    if (window.innerWidth <= 700) {
+      setIsSidebarOpen(false);
+    }
   };
 
   const clearSearch = () => {
