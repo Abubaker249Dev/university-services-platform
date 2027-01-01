@@ -1,122 +1,170 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
+import HeroBanner from "./components/HeroBanner";
+import StatsCards from "./components/StatsCards";
+import Services from "./components/Services";
+import RecentRequests from "./components/RecentRequests";
+import { services, requests } from "./data/data";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+import "./App.css";
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function normalizeArabicText(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي");
 }
 
-export default App
+function App() {
+  const [activePage, setActivePage] = useState("لوحة التحكم");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const normalizedQuery = normalizeArabicText(searchQuery);
+
+  const hasMatchingService = services.some((service) => {
+    return (
+      normalizeArabicText(service.title).includes(normalizedQuery) ||
+      normalizeArabicText(service.description).includes(normalizedQuery)
+    );
+  });
+
+  const hasMatchingRequest = requests.some((request) => {
+    return (
+      normalizeArabicText(request.id).includes(normalizedQuery) ||
+      normalizeArabicText(request.service).includes(normalizedQuery) ||
+      normalizeArabicText(request.date).includes(normalizedQuery) ||
+      normalizeArabicText(request.status).includes(normalizedQuery)
+    );
+  });
+
+  const handleNavigate = (page) => {
+    setActivePage(page);
+    setSearchQuery("");
+    setIsSidebarOpen(false);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery("");
+  };
+
+  const renderPage = () => {
+    if (searchQuery.trim()) {
+      if (!hasMatchingService && !hasMatchingRequest) {
+        return (
+          <section className="search-results-area">
+            <div className="section-heading">
+              <div>
+                <h2>نتائج البحث</h2>
+                <p>نتائج البحث عن: {searchQuery}</p>
+              </div>
+            </div>
+
+            <div className="search-empty-state">
+              <div className="search-empty-icon">
+                <span>⌕</span>
+              </div>
+
+              <h3>لم نعثر على نتائج مطابقة</h3>
+
+              <p>
+                جرّب استخدام كلمات مختلفة أو تأكد من كتابة عبارة البحث بشكل صحيح.
+              </p>
+
+              <button
+                type="button"
+                className="clear-search-button"
+                onClick={clearSearch}
+              >
+                مسح البحث
+              </button>
+            </div>
+          </section>
+        );
+      }
+
+      return (
+        <section className="search-results-area">
+          <div className="section-heading">
+            <div>
+              <h2>نتائج البحث</h2>
+              <p>
+                النتائج المطابقة لعبارة البحث: {searchQuery}
+              </p>
+            </div>
+          </div>
+
+          {hasMatchingService && (
+            <Services searchQuery={searchQuery} />
+          )}
+
+          {hasMatchingRequest && (
+            <RecentRequests searchQuery={searchQuery} />
+          )}
+        </section>
+      );
+    }
+
+    switch (activePage) {
+      case "لوحة التحكم":
+        return (
+          <>
+            <HeroBanner />
+            <StatsCards />
+            <Services />
+            <RecentRequests />
+          </>
+        );
+
+      case "الخدمات الجامعية":
+        return <Services />;
+
+      case "متابعة الطلبات":
+        return <RecentRequests />;
+
+      default:
+        return (
+          <section className="page-placeholder">
+            <h2>{activePage}</h2>
+            <p>
+              سيتم تجهيز هذا القسم وإضافة وظائفه في المراحل القادمة.
+            </p>
+          </section>
+        );
+    }
+  };
+
+  return (
+    <div className="app-container" dir="rtl">
+      <Header
+        searchQuery={searchQuery}
+        onSearch={setSearchQuery}
+        onMenuToggle={() => setIsSidebarOpen((prev) => !prev)}
+        isSidebarOpen={isSidebarOpen}
+      />
+
+      <div
+        className={`dashboard-layout ${
+          searchQuery.trim() ? "search-active" : ""
+        } ${isSidebarOpen ? "sidebar-open" : ""}`}
+      >
+        <Sidebar
+          activePage={activePage}
+          onNavigate={handleNavigate}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
+
+        <main className="main-content">
+          {renderPage()}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;
