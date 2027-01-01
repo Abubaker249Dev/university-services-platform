@@ -33,10 +33,18 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
         />
       )}
 
-      <aside className={`sidebar ${isOpen ? "sidebar-visible" : ""}`}>
+      <aside
+        className={`sidebar ${isOpen ? "sidebar-visible" : ""}`}
+      >
+
+        {/* Sidebar Brand */}
 
         <div className="sidebar-brand">
-          <img src={universityLogo} alt="شعار الجامعة" />
+
+          <img
+            src={universityLogo}
+            alt="شعار الجامعة"
+          />
 
           <div className="sidebar-brand-text">
             <h2>بوابة الخدمات الجامعية</h2>
@@ -48,12 +56,16 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
             type="button"
             aria-label="الإشعارات"
           >
-            <Bell size={21} />
+            <Bell size={20} />
             <span className="notification-dot"></span>
           </button>
+
         </div>
 
+        {/* Sidebar Title and Close Button */}
+
         <div className="sidebar-title">
+
           <h3>القائمة الرئيسية</h3>
 
           <button
@@ -62,9 +74,12 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
             onClick={onClose}
             aria-label="إغلاق القائمة"
           >
-            <X size={22} />
+            <X size={21} />
           </button>
+
         </div>
+
+        {/* Navigation Menu */}
 
         <nav className="sidebar-menu">
           {menuItems.map((item) => {
@@ -86,6 +101,8 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
           })}
         </nav>
 
+        {/* Sidebar Footer */}
+
         <div className="sidebar-footer">
           <button
             className="sidebar-link logout-link"
@@ -95,6 +112,7 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
             <span>تسجيل الخروج</span>
           </button>
         </div>
+
       </aside>
     </>
   );

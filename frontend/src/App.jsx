@@ -22,7 +22,7 @@ function normalizeArabicText(text) {
 function App() {
   const [activePage, setActivePage] = useState("لوحة التحكم");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false  );
 
   const normalizedQuery = normalizeArabicText(searchQuery);
 
@@ -72,7 +72,8 @@ function App() {
               <h3>لم نعثر على نتائج مطابقة</h3>
 
               <p>
-                جرّب استخدام كلمات مختلفة أو تأكد من كتابة عبارة البحث بشكل صحيح.
+                جرّب استخدام كلمات مختلفة أو تأكد من كتابة عبارة البحث بشكل
+                صحيح.
               </p>
 
               <button
@@ -92,19 +93,13 @@ function App() {
           <div className="section-heading">
             <div>
               <h2>نتائج البحث</h2>
-              <p>
-                النتائج المطابقة لعبارة البحث: {searchQuery}
-              </p>
+              <p>النتائج المطابقة لعبارة البحث: {searchQuery}</p>
             </div>
           </div>
 
-          {hasMatchingService && (
-            <Services searchQuery={searchQuery} />
-          )}
+          {hasMatchingService && <Services searchQuery={searchQuery} />}
 
-          {hasMatchingRequest && (
-            <RecentRequests searchQuery={searchQuery} />
-          )}
+          {hasMatchingRequest && <RecentRequests searchQuery={searchQuery} />}
         </section>
       );
     }
@@ -130,9 +125,7 @@ function App() {
         return (
           <section className="page-placeholder">
             <h2>{activePage}</h2>
-            <p>
-              سيتم تجهيز هذا القسم وإضافة وظائفه في المراحل القادمة.
-            </p>
+            <p>سيتم تجهيز هذا القسم وإضافة وظائفه في المراحل القادمة.</p>
           </section>
         );
     }
@@ -159,9 +152,7 @@ function App() {
           onClose={() => setIsSidebarOpen(false)}
         />
 
-        <main className="main-content">
-          {renderPage()}
-        </main>
+        <main className="main-content">{renderPage()}</main>
       </div>
     </div>
   );

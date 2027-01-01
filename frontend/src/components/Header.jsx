@@ -1,7 +1,7 @@
 import {
   Search,
   Bell,
-  UserCircle,
+  UserRound,
   Menu,
   X,
 } from "lucide-react";
@@ -16,6 +16,18 @@ function Header({
 }) {
   return (
     <header className="header">
+      {!isSidebarOpen && (
+        <button
+          className="mobile-menu-button"
+          type="button"
+          onClick={onMenuToggle}
+          aria-label="فتح القائمة الرئيسية"
+          aria-expanded={false}
+        >
+          <Menu size={22} />
+        </button>
+      )}
+
       <div className="header-brand">
         <img src={universityLogo} alt="شعار الجامعة" />
 
@@ -25,34 +37,23 @@ function Header({
         </div>
       </div>
 
-      <button
-        className="mobile-menu-button"
-        type="button"
-        onClick={onMenuToggle}
-        aria-label={isSidebarOpen ? "إغلاق القائمة" : "فتح القائمة"}
-        aria-expanded={isSidebarOpen}
-      >
-        {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
       <div className="header-search">
-        <Search size={20} />
+        <Search size={19} />
 
         <input
           type="search"
           placeholder="ابحث عن خدمة أو طلب..."
-          aria-label="البحث عن خدمة أو طلب"
           value={searchQuery}
           onChange={(event) => onSearch(event.target.value)}
+          aria-label="البحث في الخدمات والطلبات"
         />
 
-        {searchQuery.trim() && (
+        {searchQuery && (
           <button
-            className="search-clear-button"
             type="button"
+            className="search-clear-button"
             onClick={() => onSearch("")}
             aria-label="مسح البحث"
-            title="مسح البحث"
           >
             <X size={17} />
           </button>
@@ -65,15 +66,14 @@ function Header({
           type="button"
           aria-label="الإشعارات"
         >
-          <Bell size={22} />
+          <Bell size={21} />
           <span className="notification-dot"></span>
         </button>
 
         <div className="header-profile">
-          <UserCircle size={34} />
-
+          <UserRound size={23} />
           <div>
-            <strong>اسم الطالب</strong>
+            <strong>الطالب</strong>
             <span>طالب جامعي</span>
           </div>
         </div>
