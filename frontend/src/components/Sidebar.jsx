@@ -26,60 +26,50 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
   return (
     <>
       {isOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={onClose}
-          aria-hidden="true"
-        />
+        <div className="sidebar-overlay" onClick={onClose} aria-hidden="true" />
       )}
 
       <aside
         className={`sidebar ${isOpen ? "sidebar-visible" : ""}`}
+        aria-label="القائمة الرئيسية"
       >
+        <div className="sidebar-topbar">
+          <div className="sidebar-brand">
+            <img src={universityLogo} alt="شعار الجامعة" />
 
-        {/* Sidebar Brand */}
-
-        <div className="sidebar-brand">
-
-          <img
-            src={universityLogo}
-            alt="شعار الجامعة"
-          />
-
-          <div className="sidebar-brand-text">
-            <h2>بوابة الخدمات الجامعية</h2>
-            <span>University Services Portal</span>
+            <div className="sidebar-brand-text">
+              <h2>بوابة الخدمات الجامعية</h2>
+              <span>University Services Portal</span>
+            </div>
           </div>
 
-          <button
-            className="sidebar-notification-button"
-            type="button"
-            aria-label="الإشعارات"
-          >
-            <Bell size={20} />
-            <span className="notification-dot"></span>
-          </button>
+          <div className="sidebar-topbar-actions">
+            <button
+              className="sidebar-notification-button"
+              type="button"
+              onClick={() => onNavigate("الإشعارات")}
+              aria-label="الإشعارات"
+              title="الإشعارات"
+            >
+              <Bell size={20} />
+              <span className="notification-dot" />
+            </button>
 
+            <button
+              className="sidebar-close-button"
+              type="button"
+              onClick={onClose}
+              aria-label="إغلاق القائمة"
+              title="إغلاق القائمة"
+            >
+              <X size={21} />
+            </button>
+          </div>
         </div>
-
-        {/* Sidebar Title and Close Button */}
 
         <div className="sidebar-title">
-
           <h3>القائمة الرئيسية</h3>
-
-          <button
-            className="sidebar-close-button"
-            type="button"
-            onClick={onClose}
-            aria-label="إغلاق القائمة"
-          >
-            <X size={21} />
-          </button>
-
         </div>
-
-        {/* Navigation Menu */}
 
         <nav className="sidebar-menu">
           {menuItems.map((item) => {
@@ -93,6 +83,7 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
                 }`}
                 type="button"
                 onClick={() => onNavigate(item.label)}
+                aria-current={activePage === item.label ? "page" : undefined}
               >
                 <Icon size={20} />
                 <span>{item.label}</span>
@@ -101,18 +92,12 @@ function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
           })}
         </nav>
 
-        {/* Sidebar Footer */}
-
         <div className="sidebar-footer">
-          <button
-            className="sidebar-link logout-link"
-            type="button"
-          >
+          <button className="sidebar-link logout-link" type="button">
             <LogOut size={20} />
             <span>تسجيل الخروج</span>
           </button>
         </div>
-
       </aside>
     </>
   );

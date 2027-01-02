@@ -4,6 +4,8 @@ import {
   UserRound,
   Menu,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 import universityLogo from "../assets/university-logo.png";
@@ -13,16 +15,23 @@ function Header({
   onSearch,
   onMenuToggle,
   isSidebarOpen,
+  theme,
+  onThemeToggle,
+  onNavigate,
 }) {
+  const isDarkMode = theme === "dark";
+
   return (
-    <header className="header">
+    <header
+      className={`header ${isSidebarOpen ? "sidebar-is-open" : ""}`}
+    >
       {!isSidebarOpen && (
         <button
           className="mobile-menu-button"
           type="button"
           onClick={onMenuToggle}
           aria-label="فتح القائمة الرئيسية"
-          aria-expanded={false}
+          aria-expanded={isSidebarOpen}
         >
           <Menu size={22} />
         </button>
@@ -62,21 +71,48 @@ function Header({
 
       <div className="header-actions">
         <button
-          className="notification-button"
+          className="theme-toggle-button"
           type="button"
-          aria-label="الإشعارات"
+          onClick={onThemeToggle}
+          aria-label={
+            isDarkMode
+              ? "تفعيل الوضع النهاري"
+              : "تفعيل الوضع الليلي"
+          }
+          title={isDarkMode ? "الوضع النهاري" : "الوضع الليلي"}
         >
-          <Bell size={21} />
-          <span className="notification-dot"></span>
+          {isDarkMode ? (
+            <Sun size={21} />
+          ) : (
+            <Moon size={21} />
+          )}
         </button>
 
-        <div className="header-profile">
+        {!isSidebarOpen && (
+          <button
+            className="notification-button"
+            type="button"
+            onClick={() => onNavigate("الإشعارات")}
+            aria-label="الإشعارات"
+          >
+            <Bell size={21} />
+            <span className="notification-dot"></span>
+          </button>
+        )}
+
+        <button
+          className="header-profile"
+          type="button"
+          onClick={() => onNavigate("الملف الشخصي")}
+          aria-label="الانتقال إلى الملف الشخصي"
+        >
           <UserRound size={23} />
+
           <div>
             <strong>الطالب</strong>
             <span>طالب جامعي</span>
           </div>
-        </div>
+        </button>
       </div>
     </header>
   );

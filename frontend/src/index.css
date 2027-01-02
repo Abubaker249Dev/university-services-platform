@@ -1,14 +1,65 @@
+/* ========================================
+   University Services Portal
+   Global Design System
+======================================== */
+
+/* ----------------------------------------
+   1. Global Color Variables
+---------------------------------------- */
+
 :root {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 
+  /* Primary Brand Colors */
   --primary: #0B2058;
+  --primary-hover: #173879;
+  --primary-active: #091941;
+  --primary-soft: #EEF2FA;
+
+  /* Secondary Brand Colors */
   --secondary: #D20B27;
-  --background: #E9EDF8;
-  --white: #FFFFFF;
+  --secondary-hover: #B50921;
   --gold: #D9A441;
+
+  /* Text Colors */
+  --heading: #0B2058;
   --text: #26324B;
   --muted: #7A8499;
+  --muted-text: #7A8499;
+
+  /* Background Colors */
+  --background: #E9EDF8;
+  --surface: #FFFFFF;
+  --surface-soft: #F5F7FB;
+  --surface-hover: #EDF1F8;
+  --white: #FFFFFF;
+
+  /* Border and Focus */
   --border: #E2E7F0;
+  --border-color: #E2E7F0;
+  --focus: #4268B3;
+  --focus-ring: rgba(66, 104, 179, 0.18);
+
+  /* Semantic Colors */
+  --success: #21845F;
+  --success-soft: #E7F7EF;
+
+  --warning: #B87817;
+  --warning-soft: #FFF4E5;
+
+  --danger: #D20B27;
+  --danger-soft: #FFF0F2;
+
+  --info: #2765B5;
+  --info-soft: #EDF4FF;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(11, 32, 88, 0.04);
+  --shadow-md: 0 4px 14px rgba(11, 32, 88, 0.07);
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.25s ease;
 
   color: var(--text);
   background: var(--background);
@@ -20,13 +71,20 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+/* ----------------------------------------
+   2. Global Reset
+---------------------------------------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   min-width: 320px;
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -34,6 +92,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--background);
+  color: var(--text);
 }
 
 #root {
@@ -43,8 +102,14 @@ body {
   text-align: right;
 }
 
+/* ----------------------------------------
+   3. Global Elements
+---------------------------------------- */
+
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }
 
@@ -52,13 +117,46 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 img {
+  display: block;
   max-width: 100%;
 }
 
-/* ========================================
-   Recent Requests Section
-======================================== */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  accent-color: var(--primary);
+}
+
+/* ----------------------------------------
+   4. Accessible Focus States
+---------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* ----------------------------------------
+   5. Recent Requests Section
+---------------------------------------- */
 
 .recent-requests-section {
   width: 100%;
@@ -75,15 +173,37 @@ img {
 .requests-container {
   width: 100%;
   overflow: hidden;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 13px;
-  box-shadow: 0 3px 12px rgba(11, 32, 88, 0.04);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background var(--transition-normal),
+    border-color var(--transition-normal);
 }
+
+/* Table Wrapper */
 
 .requests-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.requests-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.requests-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.requests-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 10px;
 }
 
 /* Requests Table */
@@ -96,12 +216,12 @@ img {
 }
 
 .requests-table thead {
-  background: #F5F7FB;
+  background: var(--surface-soft);
 }
 
 .requests-table th {
   padding: 17px 20px;
-  color: var(--primary);
+  color: var(--heading);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -121,11 +241,11 @@ img {
 }
 
 .requests-table tbody tr {
-  transition: background 0.2s ease;
+  transition: background var(--transition-fast);
 }
 
 .requests-table tbody tr:hover {
-  background: #FAFBFE;
+  background: var(--surface-hover);
 }
 
 /* Request ID */
@@ -151,7 +271,9 @@ img {
   color: var(--muted);
 }
 
-/* Request Status */
+/* ----------------------------------------
+   6. Request Status
+---------------------------------------- */
 
 .request-status {
   display: inline-flex;
@@ -161,44 +283,120 @@ img {
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .request-status.completed {
-  color: #21845F;
-  background: #E7F7EF;
+  color: var(--success);
+  background: var(--success-soft);
 }
 
 .request-status.processing {
-  color: #B87817;
-  background: #FFF4E5;
+  color: var(--warning);
+  background: var(--warning-soft);
 }
 
 .request-status.action {
-  color: var(--secondary);
-  background: #FFF0F2;
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
-/* View Details Button */
+/* ----------------------------------------
+   7. Request Details Button
+---------------------------------------- */
 
 .request-view-button {
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
+
   color: var(--primary);
-  background: #F0F3FA;
-  border: none;
+  background: var(--primary-soft);
+
+  border: 1px solid transparent;
   border-radius: 7px;
-  transition: all 0.2s ease;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .request-view-button:hover {
   color: var(--white);
-  background: var(--primary);
+  background: var(--primary-hover);
+}
+
+.request-view-button:active {
+  background: var(--primary-active);
+  transform: scale(0.96);
+}
+
+.request-view-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 /* ========================================
-   Recent Requests Responsive Design
+   8. Dark Theme
+======================================== */
+
+.app-container[data-theme="dark"] {
+  --primary: #8FADEB;
+  --primary-hover: #A9C0F0;
+  --primary-active: #7698DD;
+  --primary-soft: #253653;
+
+  --secondary: #F07889;
+  --secondary-hover: #F58D9C;
+
+  --heading: #E5ECFA;
+  --text: #D5DDED;
+  --muted: #9BA8BD;
+  --muted-text: #9BA8BD;
+
+  --background: #101827;
+  --surface: #182337;
+  --surface-soft: #202E45;
+  --surface-hover: #263650;
+  --white: #FFFFFF;
+
+  --border: #30405A;
+  --border-color: #30405A;
+  --focus: #91B3F5;
+  --focus-ring: rgba(145, 179, 245, 0.2);
+
+  --success: #65C99C;
+  --success-soft: #1D3D35;
+
+  --warning: #E9B85F;
+  --warning-soft: #413522;
+
+  --danger: #F07889;
+  --danger-soft: #452832;
+
+  --info: #82B6F5;
+  --info-soft: #223650;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Theme Table */
+
+.app-container[data-theme="dark"] .requests-table th {
+  color: var(--heading);
+}
+
+.app-container[data-theme="dark"] .request-id,
+.app-container[data-theme="dark"] .request-service {
+  color: var(--primary);
+}
+
+/* ========================================
+   9. Responsive Design
 ======================================== */
 
 @media (max-width: 700px) {
@@ -234,5 +432,20 @@ img {
   .requests-table th,
   .requests-table td {
     padding: 12px;
+  }
+}
+
+/* ========================================
+   10. Reduced Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
